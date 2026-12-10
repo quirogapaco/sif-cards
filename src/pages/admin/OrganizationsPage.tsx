@@ -39,12 +39,12 @@ export default function OrganizationsPage() {
   }, [organizations]);
 
   return (
-    <div className="flex flex-col gap-6 p-6">
+    <div className="space-y-4 p-4 sm:p-5">
       {/* Encabezado */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h1 className="text-xl font-bold text-sif-text">Organizaciones B2B</h1>
-          <p className="mt-0.5 text-sm text-sif-muted">
+          <h1 className="text-lg sm:text-xl font-bold text-sif-text">Organizaciones B2B</h1>
+          <p className="mt-0.5 text-xs text-sif-muted">
             Gestión de empresas asociadas, contratos y accesos corporativos
           </p>
         </div>

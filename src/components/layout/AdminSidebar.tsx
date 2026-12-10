@@ -32,38 +32,45 @@ export default function AdminSidebar({ expanded, onClose }: AdminSidebarProps) {
         // ── Mobile: drawer overlay ──
         'fixed inset-y-0 left-0 lg:relative lg:inset-auto',
         // ── Ancho según estado ──
-        expanded ? 'w-[280px] sm:w-72' : '-translate-x-full lg:translate-x-0 lg:w-14',
+        expanded ? 'w-[280px] sm:w-72' : '-translate-x-full lg:translate-x-0 lg:w-16',
       ]
         .filter(Boolean)
         .join(' ')}
     >
       {/* ── Logo / Branding ── */}
-      <div className="flex h-24 items-center border-b border-sif-border px-3">
-        {/* Logo único pegado a la izquierda */}
-        <div className="flex shrink-0 items-center justify-center h-20 w-20 -ml-2">
-          <a href="https://sifcards.com" target="_blank" rel="noopener noreferrer" className="h-full w-full block">
-            <img src={sifGold} alt="SIF Cards" className="h-full w-full object-contain hover:scale-105 transition-transform" />
+      <div className="relative flex flex-col items-center justify-center border-b border-sif-border px-4 py-5">
+        {expanded ? (
+          <div className="flex flex-col items-center gap-2 text-center">
+            <a href="https://sifcards.com" target="_blank" rel="noopener noreferrer" className="block">
+              <img
+                src={sifGold}
+                alt="SIF Cards"
+                draggable={false}
+                className="h-16 w-auto object-contain transition-transform hover:scale-105"
+              />
+            </a>
+            <span
+              className="text-[11px] font-semibold uppercase tracking-widest"
+              style={{ fontFamily: '"Montserrat", sans-serif', color: 'var(--sif-gold)' }}
+            >
+              SHARING IS FAST
+            </span>
+          </div>
+        ) : (
+          <a href="https://sifcards.com" target="_blank" rel="noopener noreferrer" className="block">
+            <img
+              src={sifGold}
+              alt="SIF Cards"
+              draggable={false}
+              className="h-9 w-9 object-contain transition-transform hover:scale-105"
+            />
           </a>
-        </div>
-
-        {/* Texto SHARING IS FAST (Montserrat) */}
-        <div
-          className={`ml-3 min-w-0 overflow-hidden transition-all duration-200 flex items-center ${
-            expanded ? 'max-w-xs opacity-100' : 'max-w-0 opacity-0 lg:invisible'
-          }`}
-        >
-          <span 
-            className="whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.15em]" 
-            style={{ fontFamily: '"Montserrat", sans-serif', color: 'var(--sif-gold)' }}
-          >
-            SHARING IS FAST
-          </span>
-        </div>
+        )}
 
         {/* Botón cerrar — solo mobile */}
         <button
           onClick={onClose}
-          className="ml-auto flex h-7 w-7 items-center justify-center rounded-lg text-sif-muted hover:text-sif-text lg:hidden"
+          className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-lg text-sif-muted hover:text-sif-text lg:hidden"
           aria-label="Cerrar menú"
         >
           <X className="h-4 w-4" />
@@ -71,9 +78,9 @@ export default function AdminSidebar({ expanded, onClose }: AdminSidebarProps) {
       </div>
 
       {/* ── Navegación ── */}
-      <nav className="flex flex-col gap-0.5 overflow-y-auto overflow-x-hidden p-2 pt-3">
+      <nav className="flex flex-col gap-1 overflow-y-auto overflow-x-hidden p-3 pt-4">
         {expanded && (
-          <p className="mb-1 px-2 text-[9px] font-semibold uppercase tracking-widest text-sif-muted">
+          <p className="mb-1.5 px-2 text-[10px] font-semibold uppercase tracking-widest text-sif-muted">
             Panel de Control
           </p>
         )}
@@ -95,7 +102,7 @@ export default function AdminSidebar({ expanded, onClose }: AdminSidebarProps) {
               }}
               title={!expanded ? label : undefined}
               className={[
-                'group flex items-center rounded-xl px-2 py-2.5 text-sm font-medium transition-all duration-150',
+                'group flex items-center rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150',
                 isActive
                   ? 'bg-sif-surface-subtle text-sif-text'
                   : 'text-sif-muted hover:bg-sif-surface-subtle hover:text-sif-text',

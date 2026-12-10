@@ -46,7 +46,7 @@ export default function DirectLinks({ data }: DirectLinksProps) {
   const topChannel = data.length > 0 ? [...data].sort((a, b) => b.clicks - a.clicks)[0] : null;
 
   return (
-    <div className="backdrop-blur-md bg-[var(--sif-surface)] border border-[var(--sif-border)] rounded-2xl p-4 sm:p-5 flex flex-col h-full">
+    <div className="backdrop-blur-md bg-[var(--sif-surface)] border border-[var(--sif-border)] rounded-xl p-4 flex flex-col h-full">
       <div>
         <div className="flex items-center justify-between mb-2">
           <h3 className="text-sm font-bold text-[var(--sif-text)]">Contacto Directo</h3>

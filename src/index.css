@@ -4,6 +4,9 @@
 @custom-variant dark (&:where(.dark, .dark *, [data-app-theme="dark"], [data-app-theme="dark"] *));
 
 @layer base {
+  html {
+    font-size: 14px;
+  }
 
   input,
   select,
@@ -57,6 +60,8 @@
 :root,
 [data-app-theme="dark"] {
   color-scheme: dark;
+  --layout-sidebar-w: 14.5rem;
+  --layout-navbar-h: 3.25rem;
   --sif-bg: #09090b;
   /* Negro mate carbón */
   --sif-surface: #121215;

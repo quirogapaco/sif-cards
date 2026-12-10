@@ -127,12 +127,12 @@ export default function CardsBatchesPage() {
   }
 
   return (
-    <div className="flex flex-col gap-6 p-6">
+    <div className="space-y-4 p-4 sm:p-5">
       {/* ── Encabezado de página ── */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h1 className="text-xl font-bold text-sif-text">Mis SIF Cards</h1>
-          <p className="mt-0.5 text-sm text-sif-muted">
+          <h1 className="text-lg sm:text-xl font-bold text-sif-text">Mis SIF Cards</h1>
+          <p className="mt-0.5 text-xs text-sif-muted">
             {userRole === 'superadmin' 
               ? 'Gestión central de lotes, producción y números de serie NFC'
               : 'Administre su inventario de tarjetas, estados y perfiles vinculados'}
@@ -187,7 +187,7 @@ export default function CardsBatchesPage() {
       )}
 
       {/* ── Barra de KPIs ── */}
-      <div className="grid grid-cols-2 gap-2 sm:gap-4 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <MetricCard
           title={userRole === 'superadmin' ? "Total Fabricadas" : "Número total de tarjetas"}
           value={kpis.total.toLocaleString('es-EC')}

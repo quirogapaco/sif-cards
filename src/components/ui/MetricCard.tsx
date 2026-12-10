@@ -30,18 +30,18 @@ export function MetricCard({ title, value, icon: Icon, trend, accent = 'default'
   const styles = accentStyles[accent];
 
   return (
-    <div className={`flex items-center gap-3 sm:gap-4 rounded-xl sm:rounded-2xl border border-sif-border bg-sif-surface p-3 sm:p-5 shadow-sm transition-all duration-200 hover:border-sif-gold/20 hover:shadow-md ${className}`}>
+    <div className={`flex items-center gap-3 rounded-xl border border-sif-border bg-sif-surface p-3.5 shadow-sm transition-all duration-200 hover:border-sif-gold/20 hover:shadow-md ${className}`}>
       {/* Ícono */}
-      <div className={`flex h-8 w-8 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-lg sm:rounded-xl ${styles.icon}`}>
-        <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
+      <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${styles.icon}`}>
+        <Icon className="h-4 w-4" />
       </div>
 
       {/* Contenido */}
       <div className="min-w-0 flex-1">
-        <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-sif-muted leading-tight truncate">{title}</p>
-        <p className="text-lg sm:mt-0.5 sm:text-2xl font-bold tabular-nums text-sif-text leading-tight">{value}</p>
+        <p className="text-[10px] font-semibold uppercase tracking-wider text-sif-muted leading-tight truncate">{title}</p>
+        <p className="mt-0.5 text-xl font-bold tabular-nums text-sif-text leading-tight">{value}</p>
         {trend && (
-          <span className={`mt-0.5 sm:mt-1 inline-block rounded-full px-1.5 py-0.5 sm:px-2 sm:py-0.5 text-[9px] sm:text-[10px] font-semibold ${styles.badge} truncate max-w-full`}>
+          <span className={`mt-1 inline-block rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${styles.badge} truncate max-w-full`}>
             {trend}
           </span>
         )}

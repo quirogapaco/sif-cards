@@ -2,11 +2,11 @@ import { CalendarClock, DollarSign, AlertCircle, CheckCircle2 } from 'lucide-rea
 
 export default function RenewalsPage() {
   return (
-    <div className="flex flex-col gap-6 p-6">
+    <div className="space-y-4 p-4 sm:p-5">
       {/* Encabezado */}
       <div>
-        <h1 className="text-xl font-bold text-sif-text">Finanzas & Renovaciones</h1>
-        <p className="mt-0.5 text-sm text-sif-muted">
+        <h1 className="text-lg sm:text-xl font-bold text-sif-text">Finanzas & Renovaciones</h1>
+        <p className="mt-0.5 text-xs text-sif-muted">
           Control de membresías anuales activas, vencidas y en proceso de renovación
         </p>
       </div>

@@ -27,7 +27,7 @@ export default function SocialDistribution({ data }: SocialDistributionProps) {
   };
 
   return (
-    <div className="backdrop-blur-md bg-[var(--sif-surface)] border border-[var(--sif-border)] rounded-2xl p-4 sm:p-5 flex flex-col h-full">
+    <div className="backdrop-blur-md bg-[var(--sif-surface)] border border-[var(--sif-border)] rounded-xl p-4 flex flex-col h-full">
       <div className="flex items-center justify-between mb-2">
         <h3 className="text-sm font-bold text-[var(--sif-text)]">Clics en Redes</h3>
         <span className="text-[11px] font-medium text-[var(--sif-muted)]">
@@ -40,7 +40,7 @@ export default function SocialDistribution({ data }: SocialDistributionProps) {
 
       {/* Gráfico de Dona - Corregido */}
       {/* Quitamos flex-1 y le damos un min-h-[220px] para que nunca colapse en móvil */}
-      <div className="relative min-h-[220px] w-full flex items-center justify-center my-2">
+      <div className="relative h-56 w-full flex items-center justify-center my-2">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Tooltip content={<CustomTooltip />} cursor={{ fill: 'transparent' }} />
@@ -48,8 +48,8 @@ export default function SocialDistribution({ data }: SocialDistributionProps) {
               data={data}
               cx="50%"     /* Obliga a centrar horizontalmente */
               cy="50%"     /* Obliga a centrar verticalmente */
-              innerRadius={65}
-              outerRadius={85}
+              innerRadius={58}
+              outerRadius={78}
               paddingAngle={5}
               dataKey="clicks"
               nameKey="platform"

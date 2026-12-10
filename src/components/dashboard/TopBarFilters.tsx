@@ -102,15 +102,15 @@ export default function TopBarFilters({ onFilterChange, onRefresh }: TopBarFilte
   }, [selectedUserId, team, userRole]);
 
   return (
-    <div className="sticky top-2 sm:top-4 z-40 mb-6">
-      <div className="backdrop-blur-xl bg-[var(--sif-surface)]/80 border border-[var(--sif-border)] rounded-2xl shadow-xl p-2.5 sm:p-3 transition-all duration-300">
+    <div className="sticky top-2 sm:top-4 z-40 mb-4">
+      <div className="backdrop-blur-xl bg-[var(--sif-surface)]/80 border border-[var(--sif-border)] rounded-xl shadow-xl p-2.5 transition-all duration-300">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
           
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1 w-full lg:w-auto">
             
             {/* Select de Usuarios (SOLO PARA ADMIN) */}
             {userRole === 'org_admin' && (
-              <div className="flex items-center gap-2 flex-1 sm:max-w-[220px]">
+              <div className="flex items-center gap-2 flex-1 sm:max-w-[230px]">
                 <div className="w-8 h-8 rounded-xl bg-[var(--sif-surface-subtle)] border border-[var(--sif-border)] flex items-center justify-center text-[var(--sif-silver)] flex-shrink-0 shadow-sm">
                   <Users className="w-4 h-4" />
                 </div>
@@ -119,7 +119,7 @@ export default function TopBarFilters({ onFilterChange, onRefresh }: TopBarFilte
                     value={selectedUserId}
                     onChange={(e) => setSelectedUserId(e.target.value)}
                     disabled={isLoadingUsers}
-                    className="w-full appearance-none bg-[var(--sif-surface-subtle)] border border-[var(--sif-border)] text-[var(--sif-text)] text-xs sm:text-sm font-medium rounded-xl pl-3 pr-9 py-2 focus:outline-none focus:border-[var(--sif-gold)] transition-colors cursor-pointer truncate disabled:opacity-50"
+                    className="w-full appearance-none bg-[var(--sif-surface-subtle)] border border-[var(--sif-border)] text-[var(--sif-text)] text-xs font-medium rounded-xl pl-3 pr-8 py-1.5 focus:outline-none focus:border-[var(--sif-gold)] transition-colors cursor-pointer truncate disabled:opacity-50"
                   >
                     <option value="all">Todos los Usuarios</option>
                     {team.map(m => {
@@ -139,7 +139,7 @@ export default function TopBarFilters({ onFilterChange, onRefresh }: TopBarFilte
             )}
 
             {/* Select de Perfiles */}
-            <div className="flex items-center gap-2 flex-1 sm:max-w-[220px]">
+            <div className="flex items-center gap-2 flex-1 sm:max-w-[230px]">
               <div className="w-8 h-8 rounded-xl bg-[var(--sif-surface-subtle)] border border-[var(--sif-border)] flex items-center justify-center text-[var(--sif-gold)] flex-shrink-0 shadow-sm">
                 <Contact className="w-4 h-4" />
               </div>
@@ -148,7 +148,7 @@ export default function TopBarFilters({ onFilterChange, onRefresh }: TopBarFilte
                   value={selectedProfileId}
                   onChange={(e) => setSelectedProfileId(e.target.value)}
                   disabled={isLoadingProfiles || (userRole === 'org_admin' && selectedUserId === 'all')}
-                  className="w-full appearance-none bg-[var(--sif-surface-subtle)] border border-[var(--sif-border)] text-[var(--sif-text)] text-xs sm:text-sm font-medium rounded-xl pl-3 pr-9 py-2 focus:outline-none focus:border-[var(--sif-gold)] transition-colors cursor-pointer truncate disabled:opacity-50"
+                  className="w-full appearance-none bg-[var(--sif-surface-subtle)] border border-[var(--sif-border)] text-[var(--sif-text)] text-xs font-medium rounded-xl pl-3 pr-8 py-1.5 focus:outline-none focus:border-[var(--sif-gold)] transition-colors cursor-pointer truncate disabled:opacity-50"
                 >
                   {isLoadingProfiles ? (
                     <option value="all">Cargando...</option>
@@ -175,7 +175,7 @@ export default function TopBarFilters({ onFilterChange, onRefresh }: TopBarFilte
                 <button
                   key={range}
                   onClick={() => setActiveRange(range)}
-                  className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
+                  className={`px-2.5 py-1 text-xs font-semibold rounded-lg transition-all ${
                     activeRange === range
                       ? 'bg-[var(--sif-gold)] text-[#09090b] shadow-sm shadow-[var(--sif-gold)]/20'
                       : 'text-[var(--sif-muted)] hover:text-[var(--sif-text)] hover:bg-[var(--sif-surface)]'

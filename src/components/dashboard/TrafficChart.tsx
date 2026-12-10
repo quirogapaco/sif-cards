@@ -60,11 +60,11 @@ export default function TrafficChart({ data }: TrafficChartProps) {
   };
 
   return (
-    <div className="backdrop-blur-md bg-[var(--sif-surface)] border border-[var(--sif-border)] rounded-2xl p-4 sm:p-6 shadow-xl relative w-full">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+    <div className="backdrop-blur-md bg-[var(--sif-surface)] border border-[var(--sif-border)] rounded-xl p-4 shadow-xl relative w-full">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
         <div>
           <div className="flex items-center gap-2">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--sif-text)]">
+            <h2 className="text-sm sm:text-base font-bold text-[var(--sif-text)]">
               Tráfico en el Tiempo
             </h2>
             <span className="text-xs font-medium px-2 py-0.5 rounded-md bg-[var(--sif-surface-subtle)] border border-[var(--sif-border)] text-[var(--sif-muted)]">
@@ -88,7 +88,7 @@ export default function TrafficChart({ data }: TrafficChartProps) {
         </div>
       </div>
 
-      <div className="h-[220px] sm:h-[320px] w-full">
+      <div className="h-56 sm:h-60 w-full">
         {!data || data.length === 0 ? (
           <div className="flex items-center justify-center h-full border border-dashed border-[var(--sif-border)] rounded-xl bg-[var(--sif-surface-subtle)]/50">
             <p className="text-sm text-[var(--sif-muted)] font-medium">No hay datos de tráfico suficientes para este período.</p>

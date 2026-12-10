@@ -124,8 +124,8 @@ export function DataTable<TData>({
       {/* ── Barra superior: Buscador + Filtro opcional ── */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         {/* Buscador global */}
-        <div className="relative max-w-xs w-full sm:w-72">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-sif-muted" />
+        <div className="relative max-w-xs w-full sm:w-64">
+          <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-sif-muted" />
           <input
             type="text"
             value={globalFilter}
@@ -136,7 +136,7 @@ export function DataTable<TData>({
             placeholder={searchPlaceholder}
             autoComplete="off"
             spellCheck={false}
-            className="w-full rounded-xl border border-sif-border bg-sif-surface-subtle py-2 pl-9 pr-4 text-xs text-sif-text placeholder:text-sif-muted focus:border-sif-gold/50 focus:bg-sif-surface-subtle focus:outline-none focus:ring-1 focus:ring-sif-gold/30 transition-colors"
+            className="w-full rounded-xl border border-sif-border bg-sif-surface-subtle py-1.5 pl-8 pr-3 text-xs text-sif-text placeholder:text-sif-muted focus:border-sif-gold/50 focus:bg-sif-surface-subtle focus:outline-none focus:ring-1 focus:ring-sif-gold/30 transition-colors"
           />
         </div>
 
@@ -158,7 +158,7 @@ export function DataTable<TData>({
                   <th
                     key={colId}
                     onClick={canSort ? () => handleSortToggle(colId) : undefined}
-                    className={`px-4 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-sif-muted transition-colors ${
+                    className={`px-3 py-2 text-left text-[11px] font-semibold uppercase tracking-wider text-sif-muted transition-colors ${
                       canSort ? 'cursor-pointer select-none hover:text-sif-text' : ''
                     }`}
                   >
@@ -194,7 +194,7 @@ export function DataTable<TData>({
                     const val = getCellValue(item, col);
 
                     return (
-                      <td key={colId} className="px-4 py-3 text-sif-text">
+                      <td key={colId} className="px-3 py-2 text-xs text-sif-text">
                         {col.cell
                           ? col.cell({
                               row: { original: item },
@@ -237,7 +237,7 @@ export function DataTable<TData>({
             onClick={() => setCurrentPage((p) => Math.max(0, p - 1))}
             disabled={safePage <= 0}
             aria-label="Página anterior"
-            className="flex h-7 w-7 items-center justify-center rounded-lg border border-sif-border bg-sif-surface text-sif-muted transition-all hover:border-sif-gold/40 hover:text-sif-text disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex h-6 w-6 items-center justify-center rounded-lg border border-sif-border bg-sif-surface text-sif-muted transition-all hover:border-sif-gold/40 hover:text-sif-text disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
           </button>
@@ -250,7 +250,7 @@ export function DataTable<TData>({
             onClick={() => setCurrentPage((p) => Math.min(pageCount - 1, p + 1))}
             disabled={safePage >= pageCount - 1}
             aria-label="Página siguiente"
-            className="flex h-7 w-7 items-center justify-center rounded-lg border border-sif-border bg-sif-surface text-sif-muted transition-all hover:border-sif-gold/40 hover:text-sif-text disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex h-6 w-6 items-center justify-center rounded-lg border border-sif-border bg-sif-surface text-sif-muted transition-all hover:border-sif-gold/40 hover:text-sif-text disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ChevronRight className="h-3.5 w-3.5" />
           </button>

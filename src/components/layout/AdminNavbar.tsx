@@ -32,7 +32,7 @@ export default function AdminNavbar({ onToggleSidebar }: AdminNavbarProps) {
 
   return (
     <>
-      <header className="z-10 flex h-14 shrink-0 items-center border-b border-sif-border bg-sif-surface/80 px-4 backdrop-blur-md sm:px-5">
+      <header className="z-10 flex h-13 shrink-0 items-center border-b border-sif-border bg-sif-surface/80 px-4 backdrop-blur-md sm:px-5">
 
         {/* ── Hamburguesa + Breadcrumb ── */}
         <div className="flex flex-1 items-center gap-3 min-w-0">
@@ -127,7 +127,7 @@ export default function AdminNavbar({ onToggleSidebar }: AdminNavbarProps) {
 
             {/* Datos de Usuario */}
             <div className="hidden flex-col leading-tight sm:flex min-w-0 max-w-[140px]">
-              <span className="truncate text-xs font-semibold text-sif-text">
+              <span className="truncate text-[11px] font-semibold text-sif-text">
                 {authUser.user_metadata?.full_name || authUser.email?.split('@')[0]}
               </span>
               <span className="truncate text-[10px]" style={{ color: 'var(--sif-gold)' }}>
@@ -168,7 +168,7 @@ export default function AdminNavbar({ onToggleSidebar }: AdminNavbarProps) {
               SA
             </div>
             <div className="hidden flex-col leading-tight sm:flex">
-              <span className="text-xs font-semibold text-sif-text">
+              <span className="text-[11px] font-semibold text-sif-text">
                 Iniciar Sesión
               </span>
               <span className="text-[10px]" style={{ color: 'var(--sif-gold)' }}>
