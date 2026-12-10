@@ -17,6 +17,29 @@ export interface BatchSummary extends Batch {
   card_type?: string;
 }
 
+interface BatchCardRow {
+  status?: string;
+  card_type?: string | null;
+}
+
+function mapBatchSummaries(batches: Array<Batch & { cards?: BatchCardRow[]; card_type?: string | null }>): BatchSummary[] {
+  return batches.map((b) => {
+    const cardsList = Array.isArray(b.cards) ? b.cards : [];
+    const total = cardsList.length;
+    const active = cardsList.filter((c) => c.status === 'active').length;
+    const inactive = cardsList.filter((c) => c.status === 'inactive').length;
+    const cardType = cardsList.find((c) => c.card_type)?.card_type;
+
+    return {
+      ...b,
+      card_type: b.card_type ?? cardType ?? undefined,
+      cards_count: total > 0 ? total : (b.total_quantity || 0),
+      active_count: active,
+      inactive_count: inactive,
+    };
+  });
+}
+
 export const batchService = {
   /**
    * Llama a la función RPC transaccional para crear el lote y generar sus tarjetas
@@ -44,7 +67,7 @@ export const batchService = {
   async getAllBatches(): Promise<BatchSummary[]> {
     const { data: batches, error } = await supabase
       .from('batches')
-      .select('*, cards(status)')
+      .select('*, cards(status, card_type)')
       .order('created_at', { ascending: false });
 
     if (error) {
@@ -56,19 +79,7 @@ export const batchService = {
       return [];
     }
 
-    return batches.map((b: any) => {
-      const cardsList = Array.isArray(b.cards) ? b.cards : [];
-      const total = cardsList.length;
-      const active = cardsList.filter((c: any) => c.status === 'active').length;
-      const inactive = cardsList.filter((c: any) => c.status === 'inactive').length;
-
-      return {
-        ...b,
-        cards_count: total > 0 ? total : (b.total_quantity || 0),
-        active_count: active,
-        inactive_count: inactive,
-      };
-    });
+    return mapBatchSummaries(batches);
   },
 
   /**
@@ -77,7 +88,7 @@ export const batchService = {
   async getOrgBatches(orgId: string): Promise<BatchSummary[]> {
     const { data: batches, error } = await supabase
       .from('batches')
-      .select('*, cards(status)')
+      .select('*, cards(status, card_type)')
       .eq('org_id', orgId)
       .order('created_at', { ascending: false });
 
@@ -90,19 +101,7 @@ export const batchService = {
       return [];
     }
 
-    return batches.map((b: any) => {
-      const cardsList = Array.isArray(b.cards) ? b.cards : [];
-      const total = cardsList.length;
-      const active = cardsList.filter((c: any) => c.status === 'active').length;
-      const inactive = cardsList.filter((c: any) => c.status === 'inactive').length;
-
-      return {
-        ...b,
-        cards_count: total > 0 ? total : (b.total_quantity || 0),
-        active_count: active,
-        inactive_count: inactive,
-      };
-    });
+    return mapBatchSummaries(batches);
   },
 
   /**
