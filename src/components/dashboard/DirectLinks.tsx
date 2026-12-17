@@ -25,7 +25,7 @@ export default function DirectLinks({ data }: DirectLinksProps) {
       case 'phone':
         return {
           icon: <Phone className="w-3.5 h-3.5 text-[var(--sif-gold)]" />,
-          gradient: 'from-[var(--sif-gold)] to-amber-600',
+          gradient: 'from-amber-400 to-yellow-500',
         };
       case 'ubicación':
       case 'mapa':

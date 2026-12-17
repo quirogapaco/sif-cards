@@ -73,6 +73,7 @@
   --sif-muted: #94A3B8;
   --sif-gold: #ddb225;
   /* Foil oro tarjetas físicas */
+  --sif-gold-gradient: linear-gradient(135deg, #ddb225 0%, #f3d05c 55%, #ddb225 100%);
   --sif-silver: #E2E8F0;
   /* Foil plata */
 }
@@ -87,8 +88,9 @@
   --sif-text: #09090b;
   /* Negro ónix */
   --sif-muted: #64748b;
-  --sif-gold: #B48A1B;
-  --sif-silver: #475569;
+  --sif-gold: #eab308;
+  --sif-gold-gradient: linear-gradient(135deg, #facc15 0%, #eab308 55%, #f59e0b 100%);
+  --sif-silver: #64748b;
 }
 
 /* ========================================================

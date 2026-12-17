@@ -25,7 +25,7 @@ export default function ConversionFunnel({ data }: ConversionFunnelProps) {
         {/* Step 1: Vistas (100%) */}
         <div className="relative w-full rounded-xl border border-[var(--sif-border)] bg-[var(--sif-surface-subtle)] group">
           {/* Fondo simulando el ancho del embudo */}
-          <div className="absolute top-0 left-0 h-full w-full rounded-xl bg-gradient-to-r from-[var(--sif-gold)]/10 to-transparent transition-transform origin-left group-hover:scale-x-105" />
+          <div className="absolute top-0 left-0 h-full w-full rounded-xl bg-gradient-to-r from-amber-400/15 to-transparent transition-transform origin-left group-hover:scale-x-105" />
           
           <div className="relative z-10 p-2.5 flex items-center justify-between">
             <div className="flex items-center gap-2.5">

@@ -238,7 +238,7 @@ export function CreateBatchModal({ isOpen, onClose, onSuccess, initialOrgId, ini
               className="flex items-center gap-2 rounded-xl border border-sif-gold/40 px-5 py-2.5 text-sm font-bold transition-all disabled:cursor-not-allowed disabled:opacity-50"
               style={{
                 background: isFormValid
-                  ? 'linear-gradient(135deg, var(--sif-gold), color-mix(in srgb, var(--sif-gold) 70%, var(--sif-silver)))'
+                  ? 'var(--sif-gold-gradient)'
                   : 'var(--sif-surface-subtle)',
                 color: isFormValid ? '#000' : 'var(--sif-muted)',
               }}

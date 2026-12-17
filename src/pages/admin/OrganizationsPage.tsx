@@ -61,7 +61,7 @@ export default function OrganizationsPage() {
             onClick={() => setIsCreateModalOpen(true)}
             className="flex items-center gap-2 rounded-xl border border-sif-gold/40 px-4 py-2 text-sm font-bold transition-all hover:opacity-90 active:scale-95"
             style={{
-              background: 'linear-gradient(135deg, var(--sif-gold), color-mix(in srgb, var(--sif-gold) 65%, var(--sif-silver)))',
+              background: 'var(--sif-gold-gradient)',
               color: '#000',
               boxShadow: '0 2px 12px rgba(212,175,55,0.25)',
             }}

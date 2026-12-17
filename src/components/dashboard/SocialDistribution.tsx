@@ -12,7 +12,7 @@ export default function SocialDistribution({ data }: SocialDistributionProps) {
     if (active && payload && payload.length) {
       const { platform, clicks, percentage, color } = payload[0].payload;
       return (
-        <div className="backdrop-blur-xl bg-[#0e1320]/95 border border-[var(--sif-border)] rounded-xl p-2.5 shadow-2xl flex items-center gap-3 min-w-[140px]">
+        <div className="backdrop-blur-xl bg-[var(--sif-surface)]/95 border border-[var(--sif-border)] rounded-xl p-2.5 shadow-2xl flex items-center gap-3 min-w-[140px]">
           <div className="w-3 h-3 rounded-full" style={{ backgroundColor: color }} />
           <div>
             <p className="text-xs font-bold text-[var(--sif-text)]">{platform}</p>

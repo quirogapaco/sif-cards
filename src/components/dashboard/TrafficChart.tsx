@@ -8,12 +8,15 @@ import {
   ResponsiveContainer,
 } from 'recharts';
 import type { DashboardMetricsResponse } from '../../types/dashboard';
+import { useAppTheme } from '../../context/AppThemeContext';
 
 interface TrafficChartProps {
   data: DashboardMetricsResponse['traffic'];
 }
 
 export default function TrafficChart({ data }: TrafficChartProps) {
+  const { mode } = useAppTheme();
+  const isLight = mode === 'light';
   // Helper para formatear fecha (ej: 2023-10-05 a "Oct 5")
   const formatDate = (dateStr: string) => {
     try {
@@ -33,7 +36,7 @@ export default function TrafficChart({ data }: TrafficChartProps) {
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
       return (
-        <div className="backdrop-blur-xl bg-[#0e1320]/95 border border-[var(--sif-gold)]/40 rounded-xl p-3 shadow-2xl min-w-[160px]">
+        <div className="backdrop-blur-xl bg-[var(--sif-surface)]/95 border border-[var(--sif-gold)]/40 rounded-xl p-3 shadow-2xl min-w-[160px]">
           <p className="text-[11px] font-semibold text-[var(--sif-muted)] border-b border-[var(--sif-border)] pb-1.5 mb-2 capitalize">
             {formatDate(label)}
           </p>
@@ -101,12 +104,12 @@ export default function TrafficChart({ data }: TrafficChartProps) {
             >
               <defs>
                 <linearGradient id="colorViews" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="var(--sif-gold)" stopOpacity={0.4} />
-                  <stop offset="95%" stopColor="var(--sif-gold)" stopOpacity={0} />
+                  <stop offset="5%" stopColor={isLight ? '#facc15' : 'var(--sif-gold)'} stopOpacity={isLight ? 0.25 : 0.4} />
+                  <stop offset="95%" stopColor={isLight ? '#facc15' : 'var(--sif-gold)'} stopOpacity={0} />
                 </linearGradient>
                 <linearGradient id="colorTaps" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="var(--sif-silver)" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="var(--sif-silver)" stopOpacity={0} />
+                  <stop offset="5%" stopColor={isLight ? '#94a3b8' : 'var(--sif-silver)'} stopOpacity={isLight ? 0.14 : 0.3} />
+                  <stop offset="95%" stopColor={isLight ? '#94a3b8' : 'var(--sif-silver)'} stopOpacity={0} />
                 </linearGradient>
               </defs>
               <CartesianGrid
@@ -132,7 +135,7 @@ export default function TrafficChart({ data }: TrafficChartProps) {
               <Area
                 type="monotone"
                 dataKey="nfc_taps"
-                stroke="var(--sif-silver)"
+                stroke={isLight ? '#94a3b8' : 'var(--sif-silver)'}
                 strokeWidth={2}
                 fillOpacity={1}
                 fill="url(#colorTaps)"

@@ -226,7 +226,7 @@ export function CreateOrgModal({ isOpen, onClose, onSuccess }: CreateOrgModalPro
               disabled={isSubmitting}
               className="flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold shadow-lg transition-all hover:opacity-90 active:scale-95 disabled:opacity-50"
               style={{
-                background: 'linear-gradient(135deg, var(--sif-gold), color-mix(in srgb, var(--sif-gold) 65%, var(--sif-silver)))',
+                background: 'var(--sif-gold-gradient)',
                 color: '#000',
               }}
             >

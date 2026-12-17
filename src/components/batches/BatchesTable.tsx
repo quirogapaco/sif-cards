@@ -107,7 +107,7 @@ export function BatchesTable({ batches, onFilterByBatch }: BatchesTableProps) {
                   style={{
                     width: `${pct}%`,
                     background: pct > 0
-                      ? 'linear-gradient(90deg, var(--sif-gold), var(--sif-silver))'
+                      ? 'linear-gradient(90deg, var(--sif-gold), #f3d05c)'
                       : 'transparent',
                   }}
                 />
