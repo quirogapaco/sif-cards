@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { X, Building2, Users, Package2, Settings2, Plus, Loader2, Save, UploadCloud } from 'lucide-react';
+import { X, Building2, Users, Package2, Settings2, Plus, Loader2, Save, UploadCloud, Link2, Search } from 'lucide-react';
 import { orgService } from '../../services/orgService';
 import { batchService, type BatchSummary } from '../../services/batchService';
 import { userService, type OrgAdminListItem } from '../../services/userService';
@@ -32,6 +32,14 @@ export function OrgDetailsModal({ organization, isOpen, onClose, onUpdate }: Org
   const [admins, setAdmins] = useState<OrgAdminListItem[]>([]);
   const [isLoadingData, setIsLoadingData] = useState(false);
 
+  // Unassigned Batches States
+  const [isAssignPanelOpen, setIsAssignPanelOpen] = useState(false);
+  const [unassignedBatches, setUnassignedBatches] = useState<BatchSummary[]>([]);
+  const [isLoadingUnassigned, setIsLoadingUnassigned] = useState(false);
+  const [assigningBatchId, setAssigningBatchId] = useState<string | null>(null);
+  const [assignSearch, setAssignSearch] = useState('');
+  const [batchError, setBatchError] = useState<string | null>(null);
+
   useEffect(() => {
     if (isOpen && organization) {
       setName(organization.name);
@@ -45,6 +53,9 @@ export function OrgDetailsModal({ organization, isOpen, onClose, onUpdate }: Org
       setKvList(list.length > 0 ? list : [{ key: '', value: '' }]);
       setMode('kv');
       setActiveTab('settings');
+      setIsAssignPanelOpen(false);
+      setAssignSearch('');
+      setBatchError(null);
       
       loadTabData('admins');
       loadTabData('batches');
@@ -66,6 +77,46 @@ export function OrgDetailsModal({ organization, isOpen, onClose, onUpdate }: Org
       console.error(err);
     } finally {
       setIsLoadingData(false);
+    }
+  };
+
+  const loadUnassignedBatches = async () => {
+    setIsLoadingUnassigned(true);
+    setBatchError(null);
+    try {
+      const data = await batchService.getUnassignedBatches();
+      setUnassignedBatches(data);
+    } catch (err) {
+      console.error('[OrgDetailsModal] Error al cargar lotes sin asignar:', err);
+      setBatchError('Ups, ocurrió un error.');
+    } finally {
+      setIsLoadingUnassigned(false);
+    }
+  };
+
+  const handleToggleAssignPanel = () => {
+    const next = !isAssignPanelOpen;
+    setIsAssignPanelOpen(next);
+    setAssignSearch('');
+    setBatchError(null);
+    if (next) {
+      loadUnassignedBatches();
+    }
+  };
+
+  const handleAssignBatch = async (batchId: string) => {
+    if (!organization || assigningBatchId) return;
+    setAssigningBatchId(batchId);
+    setBatchError(null);
+    try {
+      await batchService.assignBatchToOrg(batchId, organization.id);
+      setUnassignedBatches((prev) => prev.filter((b) => b.id !== batchId));
+      await loadTabData('batches');
+    } catch (err) {
+      console.error('[OrgDetailsModal] Error al asignar lote:', err);
+      setBatchError('Ups, ocurrió un error.');
+    } finally {
+      setAssigningBatchId(null);
     }
   };
 
@@ -247,15 +298,140 @@ export function OrgDetailsModal({ organization, isOpen, onClose, onUpdate }: Org
 
             {activeTab === 'batches' && (
               <div className="flex flex-col gap-6">
-                <div className="flex items-center justify-between border-b border-sif-border pb-2">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sif-border pb-3">
                   <h3 className="text-lg font-bold text-sif-text">Lotes Corporativos</h3>
-                  <button 
-                    onClick={() => setIsCreateBatchOpen(true)}
-                    className="flex items-center gap-2 rounded-lg bg-sif-gold px-4 py-2 text-sm font-bold text-black hover:opacity-90 shadow-lg shadow-sif-gold/20"
-                  >
-                    <Package2 className="h-4 w-4" /> Crear Lote para {organization.name}
-                  </button>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handleToggleAssignPanel}
+                      className={`flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-bold transition-all cursor-pointer ${
+                        isAssignPanelOpen
+                          ? 'border-sif-gold bg-sif-gold/15 text-sif-gold'
+                          : 'border-sif-gold/30 text-sif-gold hover:bg-sif-gold/10'
+                      }`}
+                    >
+                      <Link2 className="h-3.5 w-3.5" /> Asignar Lote Existente
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setIsCreateBatchOpen(true)}
+                      className="flex items-center gap-2 rounded-lg bg-sif-gold px-4 py-2 text-xs font-bold text-black hover:opacity-90 shadow-lg shadow-sif-gold/20 cursor-pointer"
+                    >
+                      <Package2 className="h-3.5 w-3.5" /> Crear Lote para {organization.name}
+                    </button>
+                  </div>
                 </div>
+
+                {batchError && (
+                  <div className="rounded-xl border border-red-500/25 bg-red-500/8 px-4 py-3 text-xs text-red-400">
+                    {batchError}
+                  </div>
+                )}
+
+                {/* Panel para asignar lotes existentes sin organización */}
+                {isAssignPanelOpen && (
+                  <div className="flex flex-col gap-3 rounded-2xl border border-sif-gold/30 bg-sif-surface-subtle/60 p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <h4 className="text-xs font-bold uppercase tracking-wider text-sif-gold">
+                          Lotes Disponibles Sin Organización
+                        </h4>
+                        <p className="text-[11px] text-sif-muted">
+                          Selecciona un lote existente para vincularlo a {organization.name}.
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setIsAssignPanelOpen(false)}
+                        className="rounded-lg p-1 text-sif-muted hover:bg-sif-surface hover:text-sif-text"
+                        title="Cerrar panel"
+                      >
+                        <X className="h-4 w-4" />
+                      </button>
+                    </div>
+
+                    <div className="relative">
+                      <Search className="h-3.5 w-3.5 text-sif-muted absolute left-3 top-1/2 -translate-y-1/2" />
+                      <input
+                        type="text"
+                        value={assignSearch}
+                        onChange={(e) => setAssignSearch(e.target.value)}
+                        placeholder="Buscar lote por nombre o prefijo..."
+                        className="w-full rounded-xl border border-sif-border bg-sif-surface pl-9 pr-3 py-2 text-xs text-sif-text placeholder:text-sif-muted focus:border-sif-gold focus:outline-none"
+                      />
+                    </div>
+
+                    {isLoadingUnassigned ? (
+                      <div className="flex justify-center py-6">
+                        <Loader2 className="h-5 w-5 animate-spin text-sif-gold" />
+                      </div>
+                    ) : (() => {
+                      const filtered = unassignedBatches.filter((b) => {
+                        const q = assignSearch.toLowerCase();
+                        return (
+                          b.name.toLowerCase().includes(q) ||
+                          (b.url_prefix || '').toLowerCase().includes(q)
+                        );
+                      });
+
+                      if (filtered.length === 0) {
+                        return (
+                          <p className="text-xs text-sif-muted text-center py-5 border border-dashed border-sif-border rounded-xl">
+                            {unassignedBatches.length === 0
+                              ? 'No hay lotes sin asignar disponibles.'
+                              : 'No se encontraron lotes que coincidan con la búsqueda.'}
+                          </p>
+                        );
+                      }
+
+                      return (
+                        <div className="grid gap-2 max-h-56 overflow-y-auto pr-1">
+                          {filtered.map((batch) => {
+                            const isAssigning = assigningBatchId === batch.id;
+                            return (
+                              <div
+                                key={batch.id}
+                                className="flex items-center justify-between gap-3 rounded-xl border border-sif-border bg-sif-surface p-3"
+                              >
+                                <div className="min-w-0">
+                                  <div className="flex items-center gap-2">
+                                    <p className="text-xs font-bold text-sif-text truncate">{batch.name}</p>
+                                    {batch.url_prefix && (
+                                      <span className="font-mono text-[10px] text-sif-gold">/{batch.url_prefix}/*</span>
+                                    )}
+                                  </div>
+                                  <div className="mt-1 flex items-center gap-3 text-[11px] text-sif-muted">
+                                    <span>Total: {batch.cards_count}</span>
+                                    <span>Activas: <strong className="text-sif-text">{batch.active_count}</strong></span>
+                                    {batch.card_type && (
+                                      <span className="rounded-full border border-sif-border bg-sif-surface-subtle px-2 py-0.5 text-[10px]">
+                                        {batch.card_type}
+                                      </span>
+                                    )}
+                                  </div>
+                                </div>
+                                <button
+                                  type="button"
+                                  disabled={Boolean(assigningBatchId)}
+                                  onClick={() => handleAssignBatch(batch.id)}
+                                  className="flex shrink-0 items-center gap-1.5 rounded-lg bg-sif-gold/15 border border-sif-gold/40 px-3 py-1.5 text-xs font-bold text-sif-gold hover:bg-sif-gold hover:text-black transition-all disabled:opacity-50 cursor-pointer"
+                                >
+                                  {isAssigning ? (
+                                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                                  ) : (
+                                    <Plus className="h-3.5 w-3.5" />
+                                  )}
+                                  <span>Asignar</span>
+                                </button>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      );
+                    })()}
+                  </div>
+                )}
+
                 {isLoadingData ? (
                   <div className="flex justify-center py-8"><Loader2 className="h-6 w-6 animate-spin text-sif-gold" /></div>
                 ) : batches.length === 0 ? (

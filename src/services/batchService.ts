@@ -105,6 +105,44 @@ export const batchService = {
   },
 
   /**
+   * Obtiene los lotes que aún no están asignados a ninguna organización (org_id IS NULL)
+   */
+  async getUnassignedBatches(): Promise<BatchSummary[]> {
+    const { data: batches, error } = await supabase
+      .from('batches')
+      .select('*, cards(status, card_type)')
+      .is('org_id', null)
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      console.error('Error al consultar lotes sin asignar:', error);
+      throw new Error(`Error al consultar lotes sin asignar: ${error.message}`);
+    }
+
+    if (!batches || batches.length === 0) {
+      return [];
+    }
+
+    return mapBatchSummaries(batches);
+  },
+
+  /**
+   * Asigna un lote existente (sin organización) a una organización específica
+   */
+  async assignBatchToOrg(batchId: string, orgId: string): Promise<void> {
+    const { error } = await supabase
+      .from('batches')
+      .update({ org_id: orgId })
+      .eq('id', batchId)
+      .is('org_id', null);
+
+    if (error) {
+      console.error('Error al asignar lote a la organización:', error);
+      throw new Error(`Error al asignar lote: ${error.message}`);
+    }
+  },
+
+  /**
    * Obtiene las tarjetas de un lote específico
    */
   async getCardsByBatchId(batchId: string): Promise<Card[]> {
