@@ -1,8 +1,9 @@
 import { useState, useMemo } from 'react';
 import { DataTable, type ColumnDef } from '../ui/data-table/DataTable';
-import { Copy, CheckCheck, Link2, ExternalLink, Edit } from 'lucide-react';
+import { Copy, CheckCheck, Link2, ExternalLink, Edit, QrCode } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Badge } from '../ui/Badge';
+import { CardQrModal } from './CardQrModal';
 import type { Card, CardStatus } from '../../types/database';
 import { getCardFullUrl } from '../../utils/cardUtils';
 import { useAuth } from '../../context/AuthContext';
@@ -46,6 +47,7 @@ function useCopy() {
 
 export function CardsTable({ cards }: CardsTableProps) {
   const [statusFilter, setStatusFilter] = useState<CardStatusFilter>('all');
+  const [qrModalCard, setQrModalCard] = useState<Card | null>(null);
   const { copiedId, copy } = useCopy();
   const navigate = useNavigate();
   const { userRole } = useAuth();
@@ -216,6 +218,16 @@ export function CardsTable({ cards }: CardsTableProps) {
                   }
                 </button>
 
+                {/* Generar QR (.zip) */}
+                <button
+                  id={`generate-qr-${card.id}`}
+                  onClick={() => setQrModalCard(card)}
+                  title="Generar QR (.zip)"
+                  className="flex h-7 w-7 items-center justify-center rounded-lg border border-sif-border bg-sif-surface-subtle text-sif-muted transition-all hover:border-sif-gold/40 hover:text-sif-gold cursor-pointer"
+                >
+                  <QrCode className="h-3 w-3" />
+                </button>
+
               </div>
             );
           },
@@ -323,11 +335,17 @@ export function CardsTable({ cards }: CardsTableProps) {
   }, [copiedId, copy, navigate, userRole]);
 
   return (
-    <DataTable
-      columns={columns}
-      data={filteredCards}
-      searchPlaceholder="Buscar por serie, ruta, titular..."
-      filterComponent={filterComponent}
-    />
+    <>
+      <DataTable
+        columns={columns}
+        data={filteredCards}
+        searchPlaceholder="Buscar por serie, ruta, titular..."
+        filterComponent={filterComponent}
+      />
+      <CardQrModal
+        card={qrModalCard}
+        onClose={() => setQrModalCard(null)}
+      />
+    </>
   );
 }

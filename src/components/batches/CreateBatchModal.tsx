@@ -1,8 +1,11 @@
 import { useState, useEffect, type FormEvent } from 'react';
 import { Modal } from '../ui/Modal';
 import { batchService, type CreateBatchDTO } from '../../services/batchService';
+import { qrService } from '../../services/qrService';
 import { exportBatchToCsv } from '../../utils/exportCsv';
 import { slugifyPrefix } from '../../utils/cardUtils';
+import { DEFAULT_QR_HEX, parseQrColor } from '../../utils/qrColor';
+import { QrColorPicker } from './QrColorPicker';
 import { Package, Loader2, CheckCircle2 } from 'lucide-react';
 
 interface CreateBatchModalProps {
@@ -32,6 +35,7 @@ type SubmitState = 'idle' | 'loading' | 'success';
 
 export function CreateBatchModal({ isOpen, onClose, onSuccess, initialOrgId, initialUrlPrefix }: CreateBatchModalProps) {
   const [form, setForm] = useState<CreateBatchDTO>({ ...INITIAL_FORM, url_prefix: initialUrlPrefix || '', org_id: initialOrgId });
+  const [qrColor, setQrColor] = useState<string>(DEFAULT_QR_HEX);
   const [submitState, setSubmitState] = useState<SubmitState>('idle');
   const [error, setError] = useState<string | null>(null);
 
@@ -39,6 +43,7 @@ export function CreateBatchModal({ isOpen, onClose, onSuccess, initialOrgId, ini
   useEffect(() => {
     if (!isOpen) {
       setForm({ ...INITIAL_FORM, url_prefix: initialUrlPrefix || '', org_id: initialOrgId });
+      setQrColor(DEFAULT_QR_HEX);
       setSubmitState('idle');
       setError(null);
     }
@@ -50,10 +55,13 @@ export function CreateBatchModal({ isOpen, onClose, onSuccess, initialOrgId, ini
     ? `sifcards.com/${slugifiedPrefix}/:token`
     : 'sifcards.com/t/:token';
 
+  const parsedQrColor = parseQrColor(qrColor);
+
   const isFormValid =
     form.name.trim().length >= 3 &&
     form.quantity >= 1 &&
-    form.quantity <= 1000;
+    form.quantity <= 1000 &&
+    Boolean(parsedQrColor);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -81,9 +89,14 @@ export function CreateBatchModal({ isOpen, onClose, onSuccess, initialOrgId, ini
 
       const result = await batchService.createBatch(dto);
 
-      /* Descargar CSV automáticamente */
+      /* Descargar CSV y ZIP de códigos QR automáticamente */
       const cards = await batchService.getCardsByBatchId(result.batch_id);
       exportBatchToCsv(form.name, form.card_type, cards);
+      await qrService.downloadBatchQrsZip(
+        form.name,
+        cards,
+        parsedQrColor?.hex ?? DEFAULT_QR_HEX
+      );
 
       setSubmitState('success');
 
@@ -107,7 +120,7 @@ export function CreateBatchModal({ isOpen, onClose, onSuccess, initialOrgId, ini
           <div>
             <p className="text-sm font-bold text-sif-text">¡Lote creado exitosamente!</p>
             <p className="mt-1 text-xs text-sif-muted">
-              El CSV para fabricación se ha descargado automáticamente.
+              El CSV y el ZIP con los códigos QR se han descargado automáticamente.
             </p>
           </div>
         </div>
@@ -205,6 +218,13 @@ export function CreateBatchModal({ isOpen, onClose, onSuccess, initialOrgId, ini
             </div>
           </div>
 
+          {/* Color del QR */}
+          <QrColorPicker
+            value={qrColor}
+            onChange={setQrColor}
+            idPrefix="batch-qr"
+          />
+
           {/* Notas */}
           <div className="flex flex-col gap-1.5">
             <label htmlFor="batch-notes" className="text-[11px] font-semibold uppercase tracking-wider text-sif-muted">
@@ -251,7 +271,7 @@ export function CreateBatchModal({ isOpen, onClose, onSuccess, initialOrgId, ini
               ) : (
                 <>
                   <Package className="h-4 w-4" />
-                  Crear Lote y Descargar CSV
+                  Crear Lote, CSV y QRs (.zip)
                 </>
               )}
             </button>
