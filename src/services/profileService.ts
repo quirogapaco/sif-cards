@@ -178,8 +178,8 @@ export const profileService = {
       // 2. Limpiar datos nulos/vacíos usando el servicio de activación
       const cleanedData = activationService.cleanProfileData(profileData);
 
-      // 3. Actualizar la tabla profiles
-      const { error: updateError } = await supabase
+      // 3. Actualizar la tabla profiles y verificar que realmente se actualizó la fila (evita falsos positivos por RLS)
+      const { data: updatedRows, error: updateError } = await supabase
         .from('profiles')
         .update({
           slug: formattedSlug,
@@ -187,10 +187,18 @@ export const profileService = {
           data: cleanedData,
           updated_at: new Date().toISOString(),
         })
-        .eq('id', profileId);
+        .eq('id', profileId)
+        .select('id');
 
       if (updateError) {
         throw new Error(updateError.message);
+      }
+
+      if (!updatedRows || updatedRows.length === 0) {
+        return {
+          success: false,
+          error: 'No tienes permisos para actualizar este perfil o el perfil no existe.',
+        };
       }
 
       return { success: true };
